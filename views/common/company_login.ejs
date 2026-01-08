@@ -1,0 +1,140 @@
+<%- include('navbar.ejs') %>
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Company Login</title>
+</head>
+<body>
+    <div class="company-login-page d-flex align-items-center justify-content-center">
+        <div class="card login-card shadow-lg rounded-4">
+            <div class="card-body p-4">
+                <div class="text-center mb-3">
+                    <div class="avatar d-inline-flex align-items-center justify-content-center mb-2">
+                        <i class="bi bi-building" style="font-size:1.4rem;"></i>
+                    </div>
+                    <h3 class="mb-0">Company Login</h3>
+                    <p class="text-muted small mb-3">Sign in to manage your company profile and jobs</p>
+                </div>
+
+                <form action="/company_login_process" method="post" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="company_email" class="form-label visually-hidden">Email</label>
+                        <div class="input-group rounded-pill overflow-hidden shadow-sm bg-white">
+                            <span class="input-group-text bg-white border-0 px-3">
+                                <i class="bi bi-envelope-fill text-muted"></i>
+                            </span>
+                            <input type="email" id="company_email" name="company_email" class="form-control border-0" placeholder="Company email" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="company_password" class="form-label visually-hidden">Password</label>
+                        <div class="input-group rounded-pill overflow-hidden shadow-sm bg-white">
+                            <span class="input-group-text bg-white border-0 px-3">
+                                <i class="bi bi-lock-fill text-muted"></i>
+                            </span>
+                            <input type="password" id="company_password" name="company_password" class="form-control border-0" placeholder="Password" required>
+                            <button type="button" class="btn btn-light border-0 pe-3 d-none d-sm-inline" id="togglePass" aria-label="Toggle password">
+                                <i class="bi bi-eye-slash" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="rememberCompany">
+                            <label class="form-check-label small text-muted" for="rememberCompany">Remember me</label>
+                        </div>
+                        <a href="/company_forgot" class="small">Forgot?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit w-100 rounded-pill mb-2">Login</button>
+
+                    <div class="text-center mt-2">
+                        <small class="text-muted">Don't have an account? <a href="/company_register">Register here</a></small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<%- include('footer.ejs') %>
+
+<style>
+    .company-login-page {
+        min-height: calc(100vh - 120px);
+        display: flex;
+        padding: 40px 16px;
+        background: linear-gradient(135deg,#f4fbff 0%, #eef9f1 100%);
+    }
+    .login-card {
+        width: 100%;
+        max-width: 440px;
+        margin: auto;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.98), #ffffff);
+        box-shadow: 0 12px 30px rgba(22, 40, 60, 0.08);
+    }
+    .avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg,#43cea2,#185a9d);
+        color: #fff;
+    }
+    .input-group .form-control {
+        background: transparent;
+        padding: 12px 12px;
+        font-size: 0.95rem;
+        color: #1f2937;
+    }
+    .input-group .input-group-text {
+        border-right: 0;
+    }
+    .input-group.shadow-sm {
+        border: 1px solid rgba(34,58,80,0.06);
+        background: #fff;
+    }
+    .input-group .form-control:focus {
+        box-shadow: none;
+        outline: none;
+    }
+    .btn-submit {
+        background: linear-gradient(90deg,#43cea2 0%, #185a9d 100%);
+        color: #fff;
+        font-weight: 600;
+        padding: 10px 14px;
+        border: none;
+        box-shadow: 0 6px 18px rgba(24,90,157,0.12);
+    }
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        opacity: 0.98;
+    }
+    a { color: #185a9d; }
+    .text-muted { color: #6c757d !important; }
+
+    @media (max-width: 480px) {
+        .avatar { width:48px; height:48px; border-radius:10px; }
+        .btn-submit { font-size: 0.95rem; }
+        .input-group .btn { padding: 0 8px; }
+    }
+</style>
+
+<script>
+    (function(){
+        const t = document.getElementById('togglePass');
+        const p = document.getElementById('company_password');
+        const i = document.getElementById('toggleIcon');
+        if (!t || !p) return;
+        t.classList.remove('d-none');
+        t.addEventListener('click', function(){
+            if (p.type === 'password') { p.type = 'text'; i.className = 'bi bi-eye'; }
+            else { p.type = 'password'; i.className = 'bi bi-eye-slash'; }
+        });
+    })();
+</script>

@@ -1,0 +1,83 @@
+<div class="container d-flex justify-content-center align-items-center" style="min-height:100vh;">
+  <div class="row w-100 justify-content-center">
+    <div class="col-12 col-md-5">
+      <div class="card shadow-lg rounded-4 p-4 mx-auto" style="max-width: 370px;">
+        <h2 class="mb-4 text-center text-primary">Add Education</h2>
+        <form action="employee/education_process" method="post" class="d-flex flex-column align-items-center justify-content-center ps-5" style="padding-left:50px;padding-bottom:50px;">
+          <div class="mb-3 w-100 text-center">
+            <label for="degree" class="form-label w-100 text-center">Degree:</label>
+            <input type="text" id="degree" name="degree" required class="form-control custom-input mx-auto">
+          </div>
+          <div class="mb-3 w-100 text-center">
+            <label for="institution" class="form-label w-100 text-center">Institution:</label>
+            <input type="text" id="institution" name="institution" required class="form-control custom-input mx-auto">
+          </div>
+          <div class="mb-3 w-100 text-center">
+            <label for="field_of_study" class="form-label w-100 text-center">Field of Study:</label>
+            <input type="text" id="field_of_study" name="field_of_study" class="form-control custom-input mx-auto">
+          </div>
+          <div class="mb-3 w-100 text-center">
+            <label for="start_year" class="form-label w-100 text-center">Start Year:</label>
+            <input type="number" id="start_year" name="start_year" min="1900" max="2100" class="form-control custom-input mx-auto">
+          </div>
+          <div class="mb-3 w-100 text-center">
+            <label for="end_year" class="form-label w-100 text-center">End Year:</label>
+            <input type="number" id="end_year" name="end_year" min="1900" max="2100" class="form-control custom-input mx-auto">
+          </div>
+          <div class="mb-3 w-100 text-center">
+            <label for="percentage" class="form-label w-100 text-center">Percentage/CGPA:</label>
+            <input type="number" id="percentage" name="percentage" step="0.01" min="0" max="100" class="form-control custom-input mx-auto">
+          </div><br>
+          <button type="submit" class="btn btn-success w-75 rounded-pill mx-auto">Add Education</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  body {
+    background: linear-gradient(135deg, #f8ffae 0%, #43cea2 100%);
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    min-height: 100vh;
+  }
+  .card {
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    border-radius: 18px !important;
+    box-shadow: 0 8px 32px rgba(44, 62, 80, 0.18);
+    max-width: 370px;
+    margin: 0 auto;
+  }
+  .form-label {
+    font-weight: 500;
+    color: #185a9d;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .custom-input {
+    width: 90%;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #b2bec3;
+    font-size: 1.05rem;
+    background: #f7fafd;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px #43cea222;
+  }
+  .custom-input:focus {
+    border-color: #43cea2;
+    box-shadow: 0 0 0 2px #43cea244;
+    background: #e0f7fa;
+  }
+  .btn-success {
+    background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+    border: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .btn-success:hover {
+    background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+    opacity: 0.95;
+  }
+</style>

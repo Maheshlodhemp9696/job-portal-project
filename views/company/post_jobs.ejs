@@ -1,0 +1,51 @@
+<%- include("navbar.ejs") %>
+<div class="container">
+<div class="row">
+ <div class="col-md-6 offset-md-3"> 
+    <h3>Post a Job</h3>
+    <form action="/company/post_jobs_process" method="POST">
+        <div class="form-group">
+            <label for="job_title">Job Title:</label>
+            <input type="text" class="form-control" id="job_title" name="job_title" required>
+        </div>
+        <div class="form-group">
+            <label for="job_description">Job Description:</label>
+            <textarea class="form-control" id="job_description" name="job_description" rows="4" required></textarea>        
+        </div>
+        <div class="form-group">
+            <label for="job_type">Job type:</label>
+            <select class="form-control" id="job_type" name="job_type" required>
+                <option value="fulltime">Full-time</option>
+                <option value="parttime">Part-time</option>
+                <option value="internship">Internship</option>
+                <option value="contract">Contract</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="min_experience">Enter Minimum Experience (in years):</label>
+            <input type="number" class="form-control" id="min_experience" name="min_experience" required>
+        </div>
+         <div class="form-group">
+            <label for="max_experience">Enter Maximum Experience (in years):</label>
+            <input type="number" class="form-control" id="max_experience" name="max_experience" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="skill">Skill :</label>
+            <input type="text" class="form-control" id="skill" name="skill" required>
+        </div>
+         <div class="form-group">
+            <label for="vacancies">Vacancies:</label>
+            <input type="text" class="form-control" id="vacancies" name="vacancies" required>
+        </div>
+        <div class="form-group">
+            <label for="reference_link">Reference Link:</label>
+            <input type="text" class="form-control" id="reference_link" name="reference_link" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Post Job</button>
+    </form>
+</div>
+</div>
+</div>
+<%- include("footer.ejs") %>

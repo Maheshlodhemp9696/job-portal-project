@@ -1,0 +1,37 @@
+
+<table width="100%" cellpadding="10" cellspacing="0" border="0">
+  <thead>
+    <tr style="background: #f4f4f4; text-align: left;">
+      <th>Company Name</th>
+      <th>Location</th>
+     
+      <th>Website</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% for(var i = 0; i < companies.length; i++) { var company = companies[i];  %>
+      <tr>
+        <td><%= companies[i].company_name %></td>
+        <td><%= companies[i].company_location %></td>
+        <td><a href="" target=""></a></td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+  }
+  th {
+    background-color: #f4f4f4;
+  }
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
